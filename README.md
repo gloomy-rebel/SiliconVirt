@@ -12,6 +12,8 @@ Create, run, and tune Linux and macOS virtual machines on Apple silicon, with ev
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.2.0-lightgrey)](CHANGELOG.md)
 
+<p align="center"><img src="docs/overview.png" width="720" alt="SiliconVirt overview of a Linux machine"></p>
+
 </div>
 
 ---
@@ -107,6 +109,9 @@ Storage (after creation)
   Installer   USB mass       ISO image         read-only
 ```
 
+
+<p align="center"><img src="docs/new-machine.png" width="720" alt="New Machine sheet with the Debian installer ISO selected"></p>
+
 </details>
 
 <details>
@@ -136,6 +141,9 @@ A progress card shows the download, then **Installing macOS…**. The guest rest
 
 > [!NOTE]
 > The download is about 15–20 GB. Keep the app open until the progress card disappears.
+
+
+<p align="center"><img src="docs/new-machine-macos.png" width="720" alt="New Machine sheet set to macOS"></p>
 
 </details>
 
@@ -170,6 +178,9 @@ Right-click any machine in the sidebar:
 
 Rename and Duplicate are disabled while a machine runs, because copying or moving a live disk could corrupt it.
 
+
+<p align="center"><img src="docs/context-menu.png" width="720" alt="Sidebar context menu for a stopped machine"></p>
+
 </details>
 
 <details>
@@ -184,6 +195,9 @@ Open **Hardware ▸ Storage** and click **Add Storage**:
 - **Network Block Device…** serves a disk over a URL such as `nbd://192.168.1.10:10809`, with a timeout and a read-only option.
 
 Each device also has a label, an interface (VirtIO block, NVMe, or USB mass storage), read-only mode, caching (**Automatic**, **Uncached**, **Cached**), and a sync mode (**Full**, **Fsync**, **None**). Block devices support only Full or None. Fsync maps to Full.
+
+
+<p align="center"><img src="docs/hardware-cpu-storage.png" width="720" alt="Hardware tab showing CPU, memory, boot, and storage"></p>
 
 </details>
 
@@ -203,6 +217,9 @@ Each device has a label. Set a fixed MAC in the **MAC** field, click **Generate*
 NAT       02:5a:11:c4:9e:07   Automatic
 Socket    02:5a:11:c4:9e:08   /tmp/switch.sock   MTU 1500
 ```
+
+
+<p align="center"><img src="docs/hardware-network.png" width="720" alt="Hardware tab showing the network section"></p>
 
 </details>
 
@@ -289,6 +306,9 @@ Serial · console · Live console
 debian login:
 ```
 
+
+<p align="center"><img src="docs/serial.png" width="720" alt="Serial tab with the live console"></p>
+
 </details>
 
 <details>
@@ -301,6 +321,9 @@ Open **Hardware ▸ Devices** and turn on what you need:
 - **Entropy device (virtio-rng):** a hardware random source for the guest. Keep it on.
 - **Memory balloon:** lets the host reclaim unused guest memory.
 - **USB controller (XHCI):** needed for USB devices. Installer ISOs on USB storage turn it on automatically.
+
+
+<p align="center"><img src="docs/hardware-devices.png" width="720" alt="Hardware tab showing graphics, input, audio, devices, and serial ports"></p>
 
 </details>
 
@@ -319,6 +342,9 @@ Clean install      Yesterday, 9:02 AM · 2.4 GB
 ```
 
 Restoring discards unsaved work since the snapshot. Delete a snapshot to free its space.
+
+
+<p align="center"><img src="docs/snapshots.png" width="720" alt="Snapshots tab with the save-state form"></p>
 
 </details>
 
@@ -339,6 +365,9 @@ The **Machine** menu acts on the sidebar selection:
 | Delete Machine… | — |
 
 Open **SiliconVirt ▸ Settings…** for diagnostics: whether virtualization is supported, Rosetta status, bridgeable interfaces, the host's maximum vCPU count and memory, and the path to your machines folder. Check this pane first when a machine won't start.
+
+
+<p align="center"><img src="docs/settings.png" width="720" alt="SiliconVirt Settings diagnostics window"></p>
 
 </details>
 
