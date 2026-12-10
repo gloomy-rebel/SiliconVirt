@@ -64,6 +64,19 @@ public final class VirtualMachineSession {
         configuration = copy
     }
 
+    /// Non-throwing variant for SwiftUI bindings. A refused edit is reported through `lastError`.
+    public func edit(_ change: (inout VMConfiguration) -> Void) {
+        do {
+            try update(change)
+        } catch {
+            lastError = error.localizedDescription
+        }
+    }
+
+    public func clearError() {
+        lastError = nil
+    }
+
     public func reloadConfiguration() throws {
         configuration = try bundle.loadConfiguration()
         snapshots = SnapshotStore.list(in: bundle)

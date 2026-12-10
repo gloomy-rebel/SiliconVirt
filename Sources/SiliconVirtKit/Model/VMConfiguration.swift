@@ -410,6 +410,23 @@ public struct VMConfiguration: Codable, Equatable, Identifiable, Sendable {
         if storage.isEmpty, boot != .macOS {
             issues.append("Add at least one disk or installer image.")
         }
+        if case .linuxKernel(let kernel, let initramfs, _) = boot {
+            if kernel.path.isEmpty { issues.append("Choose a Linux kernel image.") }
+            if initramfs?.path.isEmpty == true { issues.append("The initial ramdisk path is empty; clear it or choose a file.") }
+        }
+        for device in sharedFolders where device.mode != .rosetta {
+            for folder in device.folders where folder.reference.path.isEmpty {
+                issues.append("Choose a host folder for “\(folder.name)”.")
+            }
+        }
+        for device in storage {
+            switch device.backing {
+            case .externalImage(let ref, _, _, _), .blockDevice(let ref, _, _):
+                if ref.path.isEmpty { issues.append("Choose a file for “\(device.label)”.") }
+            default:
+                break
+            }
+        }
         return issues
     }
 }

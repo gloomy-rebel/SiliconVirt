@@ -5,10 +5,13 @@ import Virtualization
 public enum MachineProvisioner {
 
     /// Linux: a generic machine identifier and, for UEFI boot, an empty variable store.
+    /// Existing identity files are kept, so running this again never changes the machine's identity.
     public static func provisionLinux(configuration: VMConfiguration, bundle: VMBundle) throws {
         let fm = FileManager.default
         try fm.createDirectory(at: bundle.platformDirectory, withIntermediateDirectories: true)
-        try VZGenericMachineIdentifier().dataRepresentation.write(to: bundle.machineIdentifierURL, options: .atomic)
+        if !fm.fileExists(atPath: bundle.machineIdentifierURL.path) {
+            try VZGenericMachineIdentifier().dataRepresentation.write(to: bundle.machineIdentifierURL, options: .atomic)
+        }
         if case .efi = configuration.boot, !fm.fileExists(atPath: bundle.efiVariableStoreURL.path) {
             _ = try VZEFIVariableStore(creatingVariableStoreAt: bundle.efiVariableStoreURL, options: [])
         }
