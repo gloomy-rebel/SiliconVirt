@@ -12,7 +12,7 @@ Create, run, and tune Linux and macOS virtual machines on Apple silicon, with ev
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.3.0-lightgrey)](CHANGELOG.md)
 
-<p align="center"><img src="docs/overview.png" width="720" alt="SiliconVirt overview of a Linux machine"></p>
+<p align="center"><img src="docs/boot.png" width="720" alt="SiliconVirt window while a Debian machine boots"></p>
 
 </div>
 
