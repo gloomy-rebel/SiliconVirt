@@ -114,7 +114,7 @@ Storage (after creation)
 
 </details>
 
-<details>
+<details open>
 <summary><b>2. Boot a Linux kernel directly</b></summary>
 
 Direct boot skips firmware. It suits kernels you build yourself.
@@ -129,7 +129,7 @@ To change an existing machine, open **Hardware ▸ Boot** and choose **Use Linux
 
 </details>
 
-<details>
+<details open>
 <summary><b>3. Create a macOS machine</b></summary>
 
 1. **+** → **Guest: macOS**.
@@ -147,7 +147,7 @@ A progress card shows the download, then **Installing macOS…**. The guest rest
 
 </details>
 
-<details>
+<details open>
 <summary><b>4. Start, pause, resume, and shut down</b></summary>
 
 | Action | Toolbar | Menu | Shortcut |
@@ -162,7 +162,7 @@ The sidebar dot is green while running, yellow while paused, and orange during a
 
 </details>
 
-<details>
+<details open>
 <summary><b>5. Manage machines from the sidebar context menu</b></summary>
 
 Right-click any machine in the sidebar:
@@ -183,7 +183,7 @@ Rename and Duplicate are disabled while a machine runs, because copying or movin
 
 </details>
 
-<details>
+<details open>
 <summary><b>6. Add storage</b></summary>
 
 Open **Hardware ▸ Storage** and click **Add Storage**:
@@ -201,7 +201,7 @@ Each device also has a label, an interface (VirtIO block, NVMe, or USB mass stor
 
 </details>
 
-<details>
+<details open>
 <summary><b>7. Configure networking</b></summary>
 
 Open **Hardware ▸ Network**:
@@ -223,7 +223,7 @@ Socket    02:5a:11:c4:9e:08   /tmp/switch.sock   MTU 1500
 
 </details>
 
-<details>
+<details open>
 <summary><b>8. Share folders with the guest</b></summary>
 
 Open **Hardware ▸ Shared Folders** and choose **Add Shared Folder Device ▸ Folder Share (VirtIO-FS)**.
@@ -243,7 +243,7 @@ For several folders under one tag, choose **Multiple Folders**, then **Add Folde
 
 </details>
 
-<details>
+<details open>
 <summary><b>9. Use Rosetta for Linux</b></summary>
 
 Rosetta lets Linux guests run x86_64 binaries at near-native speed.
@@ -263,7 +263,7 @@ Rosetta works only for Linux guests.
 
 </details>
 
-<details>
+<details open>
 <summary><b>10. Graphics and displays</b></summary>
 
 Open **Hardware ▸ Graphics**:
@@ -276,7 +276,7 @@ Turn on **Automatically reconfigure display** in the console, and the guest resi
 
 </details>
 
-<details>
+<details open>
 <summary><b>11. Audio and input</b></summary>
 
 Open **Hardware ▸ Input and Audio**:
@@ -288,7 +288,7 @@ Open **Hardware ▸ Input and Audio**:
 
 </details>
 
-<details>
+<details open>
 <summary><b>12. Serial console</b></summary>
 
 Serial ports carry plain text, which is handy for installers and kernel logs.
@@ -311,7 +311,7 @@ debian login:
 
 </details>
 
-<details>
+<details open>
 <summary><b>13. Clipboard, vsock, entropy, balloon, and USB</b></summary>
 
 Open **Hardware ▸ Devices** and turn on what you need:
@@ -327,7 +327,7 @@ Open **Hardware ▸ Devices** and turn on what you need:
 
 </details>
 
-<details>
+<details open>
 <summary><b>14. Snapshots: save and restore state</b></summary>
 
 The **Snapshots** tab saves the machine's memory and devices, so you can resume from that exact moment.
@@ -348,7 +348,7 @@ Restoring discards unsaved work since the snapshot. Delete a snapshot to free it
 
 </details>
 
-<details>
+<details open>
 <summary><b>15. Menu bar, shortcuts, and diagnostics</b></summary>
 
 The **Machine** menu acts on the sidebar selection:
