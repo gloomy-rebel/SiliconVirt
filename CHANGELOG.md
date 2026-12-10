@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-09
+
+### Added
+- App icon: a chip over stacked virtual machine layers, delivered as SVG and bundled as `AppIcon.icns`.
+- Machine context menu in the sidebar: Start, Shut Down, Force Stop, Rename, Duplicate, and Delete.
+- Duplicate creates a copy with its own disks and a new machine identifier; snapshots are not copied.
+- Rename changes the displayed name and the bundle folder (only while the machine is stopped).
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
