@@ -1,4 +1,5 @@
 import Foundation
+import Virtualization
 
 /// Finds, creates, and deletes VM bundles in a library folder.
 public struct VMLibrary: Sendable {
@@ -41,11 +42,63 @@ public struct VMLibrary: Sendable {
         try FileManager.default.trashItem(at: bundle.url, resultingItemURL: nil)
     }
 
-    func uniqueURL(for name: String) -> URL {
+    /// Copies a machine's disks and platform identity into a new bundle with a new identity.
+    /// Snapshots, logs, and restore images are not copied: saved states belong to the original machine.
+    public func duplicate(_ bundle: VMBundle, named name: String) throws -> VMBundle {
+        var configuration = try bundle.loadConfiguration()
+        configuration.id = UUID()
+        configuration.name = name
+        configuration.createdAt = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970))
+
+        let target = uniqueURL(for: name)
+        let copy = try VMBundle.create(at: target, configuration: configuration)
+        let fm = FileManager.default
+        for folder in [bundle.disksDirectory, bundle.platformDirectory] where fm.fileExists(atPath: folder.path) {
+            let destination = copy.url.appending(path: folder.lastPathComponent, directoryHint: .isDirectory)
+            try? fm.removeItem(at: destination)
+            try fm.copyItem(at: folder, to: destination)
+        }
+
+        // A new machine identifier keeps two machines from sharing one identity.
+        if fm.fileExists(atPath: copy.machineIdentifierURL.path) {
+            switch configuration.guest {
+            case .linux:
+                try VZGenericMachineIdentifier().dataRepresentation.write(to: copy.machineIdentifierURL, options: .atomic)
+            case .macOS:
+                try VZMacMachineIdentifier().dataRepresentation.write(to: copy.machineIdentifierURL, options: .atomic)
+            }
+        }
+        return copy
+    }
+
+    /// Renames the machine and its folder. The folder keeps its place in the library.
+    /// Callers must make sure the machine is stopped.
+    @discardableResult
+    public func rename(_ bundle: VMBundle, to name: String) throws -> VMBundle {
+        var configuration = try bundle.loadConfiguration()
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            throw SiliconVirtError.invalidConfiguration(["The machine needs a name."])
+        }
+        configuration.name = trimmed
+
+        let destination: URL
+        if Self.sanitize(trimmed) == bundle.name {
+            destination = bundle.url
+        } else {
+            destination = uniqueURL(for: trimmed, excluding: bundle.url)
+            try FileManager.default.moveItem(at: bundle.url, to: destination)
+        }
+        let renamed = VMBundle(url: destination)
+        try renamed.saveConfiguration(configuration)
+        return renamed
+    }
+
+    func uniqueURL(for name: String, excluding excluded: URL? = nil) -> URL {
         let base = Self.sanitize(name)
         var candidate = root.appending(path: "\(base).\(VMBundle.pathExtension)", directoryHint: .isDirectory)
         var index = 2
-        while FileManager.default.fileExists(atPath: candidate.path) {
+        while candidate != excluded && FileManager.default.fileExists(atPath: candidate.path) {
             candidate = root.appending(path: "\(base) \(index).\(VMBundle.pathExtension)", directoryHint: .isDirectory)
             index += 1
         }

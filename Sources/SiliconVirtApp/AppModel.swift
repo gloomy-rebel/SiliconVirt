@@ -44,6 +44,10 @@ final class AppModel {
     var showingNewMachine = false
     var alertMessage: String?
     var creation: CreationStatus?
+    /// Machine currently being renamed (drives the rename sheet).
+    var renaming: VMBundle?
+    /// Machine waiting for delete confirmation.
+    var confirmingDelete: VMBundle?
 
     @ObservationIgnored private let library = VMLibrary()
     @ObservationIgnored private var sessions: [URL: VirtualMachineSession] = [:]
@@ -145,6 +149,46 @@ final class AppModel {
                     }
                 }
             }
+        } catch {
+            alertMessage = error.localizedDescription
+        }
+    }
+
+    func start(_ bundle: VMBundle) {
+        guard let session = session(for: bundle) else { return }
+        Task { await session.start() }
+    }
+
+    func stop(_ bundle: VMBundle, force: Bool) {
+        guard let session = session(for: bundle) else { return }
+        if force {
+            Task { await session.forceStop() }
+        } else {
+            session.requestShutdown()
+        }
+    }
+
+    func duplicate(_ bundle: VMBundle) {
+        do {
+            let name = (try bundle.loadConfiguration().name) + " Copy"
+            let copy = try library.duplicate(bundle, named: name)
+            reload()
+            selection = copy.id
+        } catch {
+            alertMessage = error.localizedDescription
+        }
+    }
+
+    func rename(_ bundle: VMBundle, to name: String) {
+        if let session = sessions[bundle.url], session.state != .stopped {
+            alertMessage = "Stop “\(bundle.name)” before renaming it."
+            return
+        }
+        do {
+            sessions[bundle.url] = nil
+            let renamed = try library.rename(bundle, to: name)
+            reload()
+            selection = renamed.id
         } catch {
             alertMessage = error.localizedDescription
         }

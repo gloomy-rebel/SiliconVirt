@@ -31,6 +31,20 @@ struct ContentView: View {
             NewMachineSheet()
                 .environment(model)
         }
+        .sheet(item: $model.renaming) { bundle in
+            RenameMachineSheet(bundle: bundle)
+                .environment(model)
+        }
+        .confirmationDialog(
+            "Move “\(model.confirmingDelete?.name ?? "")” to the Trash?",
+            isPresented: Binding(get: { model.confirmingDelete != nil }, set: { if !$0 { model.confirmingDelete = nil } }),
+            titleVisibility: .visible,
+            presenting: model.confirmingDelete
+        ) { bundle in
+            Button("Move to Trash", role: .destructive) { model.delete(bundle) }
+        } message: { _ in
+            Text("The machine's folder, including its disks and snapshots, moves to the Trash. You can restore it from there.")
+        }
         .alert("SiliconVirt", isPresented: Binding(
             get: { model.alertMessage != nil },
             set: { if !$0 { model.alertMessage = nil } }
@@ -59,6 +73,9 @@ struct SidebarView: View {
                     if let session = model.session(for: bundle) {
                         MachineRow(session: session)
                             .tag(bundle.id)
+                            .contextMenu {
+                                MachineContextMenu(bundle: bundle, session: session)
+                            }
                     }
                 }
             }

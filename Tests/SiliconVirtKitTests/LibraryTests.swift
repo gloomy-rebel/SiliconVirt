@@ -96,3 +96,80 @@ struct LibraryTests {
         #expect(SnapshotStore.list(in: bundle).map(\.name) == ["old"])
     }
 }
+
+@Suite("Duplicate and rename")
+struct DuplicateRenameTests {
+
+    static func makeLibraryWithMachine() throws -> (VMLibrary, VMBundle, URL) {
+        let root = try LibraryTests.temporaryDirectory()
+        let library = VMLibrary(root: root)
+        var config = VMConfiguration.makeDefault(name: "Source", guest: .linux)
+        config.storage = [LibraryTests.disk]
+        let bundle = try library.create(config)
+        try DiskImage.createSparseRaw(at: bundle.diskURL(relativePath: "disk0.img"), gibibytes: 1)
+        try MachineProvisioner.provisionLinux(configuration: config, bundle: bundle)
+        try Data("snapshot".utf8).write(to: bundle.snapshotsDirectory.appending(path: "old.vzstate"))
+        return (library, bundle, root)
+    }
+
+    @Test("Duplicate gets a new identity, copies disks, and skips snapshots")
+    func duplicate() throws {
+        let (library, source, root) = try Self.makeLibraryWithMachine()
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let copy = try library.duplicate(source, named: "Source Copy")
+
+        #expect(copy.url != source.url)
+        #expect(copy.name == "Source Copy")
+        let original = try source.loadConfiguration()
+        let duplicated = try copy.loadConfiguration()
+        #expect(duplicated.id != original.id)
+        #expect(duplicated.name == "Source Copy")
+        #expect(FileManager.default.fileExists(atPath: copy.diskURL(relativePath: "disk0.img").path))
+        #expect(try Data(contentsOf: copy.machineIdentifierURL) != Data(contentsOf: source.machineIdentifierURL))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: copy.snapshotsDirectory.path).isEmpty)
+        #expect(try library.bundles().count == 2)
+    }
+
+    @Test("Rename changes the name and moves the folder")
+    func rename() throws {
+        let (library, source, root) = try Self.makeLibraryWithMachine()
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let renamed = try library.rename(source, to: "Renamed")
+
+        #expect(renamed.name == "Renamed")
+        #expect(!FileManager.default.fileExists(atPath: source.url.path))
+        #expect(try renamed.loadConfiguration().name == "Renamed")
+        #expect(try library.bundles().map(\.name) == ["Renamed"])
+    }
+
+    @Test("Renaming to a name already in use gets a numbered folder")
+    func renameCollision() throws {
+        let (library, source, root) = try Self.makeLibraryWithMachine()
+        defer { try? FileManager.default.removeItem(at: root) }
+        _ = try library.duplicate(source, named: "Other")
+
+        let renamed = try library.rename(source, to: "Other")
+
+        #expect(renamed.url.lastPathComponent == "Other 2.svvm")
+        #expect(try renamed.loadConfiguration().name == "Other")
+    }
+
+    @Test("Renaming to the same folder name keeps the folder")
+    func renameSameFolder() throws {
+        let (library, source, root) = try Self.makeLibraryWithMachine()
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let renamed = try library.rename(source, to: "Source")
+
+        #expect(renamed.url == source.url)
+    }
+
+    @Test("Empty names are refused")
+    func emptyName() throws {
+        let (library, source, root) = try Self.makeLibraryWithMachine()
+        defer { try? FileManager.default.removeItem(at: root) }
+        #expect(throws: SiliconVirtError.self) { try library.rename(source, to: "  ") }
+    }
+}
