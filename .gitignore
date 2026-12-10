@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+build/
+dist/
+.DS_Store
+*.img
+*.vzstate
+*.bin
+*.log
