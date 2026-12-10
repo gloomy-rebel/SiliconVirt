@@ -6,6 +6,8 @@
     <string>en</string>
     <key>CFBundleExecutable</key>
     <string>SiliconVirt</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>rebel.gloomy.SiliconVirt</string>
     <key>CFBundleInfoDictionaryVersion</key>
