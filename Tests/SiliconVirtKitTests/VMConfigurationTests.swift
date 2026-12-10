@@ -58,6 +58,16 @@ struct VMConfigurationTests {
         #expect(config.structuralIssues().isEmpty || config.storage.isEmpty)
     }
 
+    @Test("New machines get one automatic NAT network device for both guests")
+    func defaultNetworkIsNAT() {
+        for guest in [GuestOperatingSystem.linux, .macOS] {
+            let config = VMConfiguration.makeDefault(name: "Fresh", guest: guest)
+            #expect(config.network.count == 1)
+            #expect(config.network.first?.attachment == .nat)
+            #expect(config.network.first?.macAddress == nil)
+        }
+    }
+
     @Test("A Linux boot on a macOS guest is reported")
     func bootGuestMismatch() {
         var config = VMConfiguration.makeDefault(name: "Mismatch", guest: .macOS)

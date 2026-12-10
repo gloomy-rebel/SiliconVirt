@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-09
+
+### Added
+- New machines get one NAT network device by default, so they have an Internet connection out of the box.
+
+### Fixed
+- New machines were created without any network device and could not reach the Internet.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

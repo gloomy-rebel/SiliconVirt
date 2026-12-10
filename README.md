@@ -10,7 +10,7 @@ Create, run, and tune Linux and macOS virtual machines on Apple silicon, with ev
 [![Platform](https://img.shields.io/badge/platform-macOS%2026%2B-blue)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-6.2-orange)](#requirements)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-lightgrey)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-lightgrey)](CHANGELOG.md)
 
 <p align="center"><img src="docs/overview.png" width="720" alt="SiliconVirt overview of a Linux machine"></p>
 
@@ -483,7 +483,7 @@ scripts/make-app.sh   builds and signs dist/SiliconVirt.app
 
 ## Versioning and commits
 
-- [Semantic Versioning](https://semver.org/). Current release: **0.2.0**.
+- [Semantic Versioning](https://semver.org/). Current release: **0.3.0**.
 - [Conventional Commits](https://www.conventionalcommits.org/), such as `feat(kit): …`, `fix(ui): …`, `docs: …`.
 - [Keep a Changelog](https://keepachangelog.com/) format in [CHANGELOG.md](CHANGELOG.md).
 
